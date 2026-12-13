@@ -37,7 +37,7 @@ Run `:checkhealth hangar` to diagnose setup problems; it also reports the
 installed plugin version.
 
 Pin a release instead of tracking `main` (lazy.nvim): >lua
-    { "yal212/hangar.nvim", version = "^0.2", cmd = "Hangar", opts = {} }
+    { "yal212/hangar.nvim", version = "^0.3", cmd = "Hangar", opts = {} }
 <
 While 0.x, |hangar-config| option names and the adapter contract
 (|hangar-adapters|) are stable within a minor version; breaking changes
