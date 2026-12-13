@@ -3,6 +3,7 @@
 return function(harness)
   local check = harness.check
   local hangar = require("hangar")
+  local runner = require("hangar.runner")
   hangar.setup({})
 
   local parsed = hangar._parse_spawn_args({ "--yolo", "--adapter", "codex", "fix", "the", "bug" })
@@ -73,7 +74,7 @@ return function(harness)
     check(#hangar._validate({ [key] = hangar.config[key] }) == 0, "setup: schema covers config key " .. key)
   end
 
-  -- the deprecated alias still works, but warns
+  -- config.claude_cmd was removed in 0.3.0: passing it warns, but it is not applied
   local orig = vim.notify
   local warned
   ---@diagnostic disable-next-line: duplicate-set-field
@@ -82,11 +83,27 @@ return function(harness)
       warned = m
     end
   end
-  hangar.setup({ claude_cmd = "my-claude" })
+  hangar.setup({ claude_cmd = "my-claude", adapters = { claude_code = { cmd = harness.MISSING_EXE } } })
   vim.notify = orig
-  check(warned and warned:find("deprecated", 1, true) ~= nil, "setup: claude_cmd warns that it is deprecated")
-  check(warned and warned:find("0.3.0", 1, true) ~= nil, "setup: deprecation names the removal version")
-  check(hangar.config.claude_cmd == "my-claude", "setup: claude_cmd still takes effect")
+  check(warned and warned:find("removed in 0.3.0", 1, true) ~= nil, "setup: claude_cmd warns that it was removed")
+  check(
+    warned and warned:find("adapters = { claude_code = { cmd = ... } }", 1, true) ~= nil,
+    "setup: removal warning names the replacement"
+  )
+  ---@diagnostic disable-next-line: undefined-field
+  check(hangar.config.claude_cmd == nil, "setup: claude_cmd is not applied")
+
+  -- spawns take the executable from adapters.claude_code.cmd
+  local repo = harness.git_repo("claude-cmd")
+  harness.sh(repo, { "git", "commit", "--allow-empty", "-m", "init" })
+  local prev = assert(vim.uv.cwd())
+  vim.fn.chdir(repo)
+  local run, spawn_err = runner.spawn("p", { permission_mode = "acceptEdits", adapter = "claude_code" })
+  vim.fn.chdir(prev)
+  check(
+    run == nil and spawn_err ~= nil and spawn_err:find(harness.MISSING_EXE, 1, true) ~= nil,
+    "spawn: uses adapters.claude_code.cmd"
+  )
 
   -- :Hangar <Tab> completion
   local function has(list, want)
@@ -111,7 +128,6 @@ return function(harness)
 
   -- kill accepts running, queued and detached runs (runner.kill), so all three
   -- must be completable — offering only "running" hid the rest behind guesswork
-  local runner = require("hangar.runner")
   runner.runs.kb = { id = "kb", status = "running" }
   runner.runs.ka = { id = "ka", status = "queued" }
   runner.runs.kc = { id = "kc", status = "detached" }

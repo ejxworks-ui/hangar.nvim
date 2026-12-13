@@ -11,7 +11,6 @@ M.version = "0.3.0"
 ---@field default_permission "yolo"|"safe"|nil permission mode for spawns with no --yolo/--safe flag
 ---@field merge "squash"|"ff"|"merge" strategy used when merging a run's branch back
 ---@field model string|nil model passed to the agent CLI, e.g. `claude --model`
----@field claude_cmd string deprecated alias for adapters.claude_code.cmd; removed in 0.3.0
 ---@field adapter string default adapter for spawns with no --adapter flag
 ---@field adapters table<string, { cmd?: string, model?: string }> per-adapter cmd/model overrides
 ---@field notify boolean|fun(run: hangar.Run) true: vim.notify; false: silent; function: called with the run
@@ -24,7 +23,6 @@ M.version = "0.3.0"
 ---@field default_permission? "yolo"|"safe"
 ---@field merge? "squash"|"ff"|"merge"
 ---@field model? string
----@field claude_cmd? string
 ---@field adapter? string
 ---@field adapters? table<string, { cmd?: string, model?: string }>
 ---@field notify? boolean|fun(run: hangar.Run)
@@ -37,7 +35,6 @@ M.config = {
   default_permission = nil,
   merge = "squash",
   model = nil, ---passed to `claude --model`
-  claude_cmd = "claude", ---deprecated alias for adapters.claude_code.cmd
   adapter = "claude_code", ---default adapter for spawns without --adapter
   ---Per-adapter overrides: `adapters = { codex = { cmd = "...", model = "..." } }`
   adapters = {},
@@ -58,7 +55,6 @@ local SCHEMA = {
   default_permission = { types = { "string" }, values = { yolo = true, safe = true } },
   merge = { types = { "string" }, values = { squash = true, ff = true, merge = true } },
   model = { types = { "string" } },
-  claude_cmd = { types = { "string" } },
   adapter = { types = { "string" } },
   adapters = { types = { "table" } },
   notify = { types = { "boolean", "function" } },
@@ -138,6 +134,19 @@ function M.setup(opts)
     util.notify_err("setup() expects a table of options")
     return
   end
+  -- claude_cmd was removed in 0.3.0. Drop it before validation so users get
+  -- the migration warning instead of an unknown-option error, and so it never
+  -- reaches M.config.
+  if rawget(opts, "claude_cmd") ~= nil then
+    util.notify_warn("config.claude_cmd was removed in 0.3.0 — use adapters = { claude_code = { cmd = ... } }")
+    local stripped = {}
+    for key, value in pairs(opts) do
+      if key ~= "claude_cmd" then
+        stripped[key] = value
+      end
+    end
+    opts = stripped
+  end
   local problems, rejected = validate(opts)
   for _, problem in ipairs(problems) do
     util.notify_err("setup(): " .. problem)
@@ -149,11 +158,6 @@ function M.setup(opts)
     if not rejected[key] then
       accepted[key] = value
     end
-  end
-  if accepted.claude_cmd ~= nil then
-    util.notify_warn(
-      "config.claude_cmd is deprecated and will be removed in 0.3.0 — use adapters = { claude_code = { cmd = ... } }"
-    )
   end
   M.config = vim.tbl_deep_extend("force", M.config, accepted)
 end

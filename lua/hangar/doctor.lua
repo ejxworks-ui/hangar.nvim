@@ -169,9 +169,7 @@ function M.check()
     local adapter = registry.get(name)
     if adapter then
       local overrides = (adapters_ok and config.adapters[name]) or {}
-      local exe = overrides.cmd
-        or (name == "claude_code" and config.claude_cmd ~= "claude" and config.claude_cmd)
-        or adapter.build_cmd({ prompt = "", permission_mode = "acceptEdits" })[1]
+      local exe = overrides.cmd or adapter.build_cmd({ prompt = "", permission_mode = "acceptEdits" })[1]
       local is_default = name == config.adapter
       local label = is_default and (name .. " (default adapter)") or name
       local fix = install_fix(adapter, name, exe)

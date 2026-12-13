@@ -27,6 +27,12 @@ names and the adapter contract are stable within a minor version; breaking chang
   must also be a whole number >= 1: `0` used to be accepted silently, and then every
   spawn queued forever.
 
+### Removed
+
+- `config.claude_cmd`, the deprecated alias for `adapters.claude_code.cmd`, is
+  gone. Passing it warns and is otherwise ignored. Use
+  `adapters = { claude_code = { cmd = ... } }` instead.
+
 ### Fixed
 
 - `:Hangar clean` run before anything else had loaded the run registry (a fresh Neovim

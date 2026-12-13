@@ -134,7 +134,7 @@ across the repo's runs. Updates live. Keys:
       max_concurrent = nil,      -- cap on running agents (see below)
     })
 <
-`claude_cmd` is a deprecated alias for `adapters.claude_code.cmd`.
+`claude_cmd` was removed in 0.3.0; use `adapters = { claude_code = { cmd = ... } }` instead.
 
 notify ~
     When a run finishes as done or failed while the dashboard is closed,
@@ -174,7 +174,7 @@ status_counts()                                       *hangar.status_counts()*
     Raw `{ running, queued, done, failed }` counts for custom formatting.
 
 version                                                       *hangar.version*
-    Installed plugin version as a string, e.g. "0.2.0". Also shown by
+    Installed plugin version as a string, e.g. "0.3.0". Also shown by
     `:checkhealth hangar`.
 
                                                           *hangar-autocmd*

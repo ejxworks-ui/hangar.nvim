@@ -344,15 +344,10 @@ local function start_job(run, adapter, cmd)
   return true
 end
 
----Executable override for an adapter from config (incl. the deprecated
----claude_cmd alias).
+---Executable override for an adapter from config.
 local function cmd_override_for(adapter_name)
   local config = require("hangar").config
-  local override = (config.adapters[adapter_name] or {}).cmd
-  if adapter_name == "claude_code" and not override and config.claude_cmd ~= "claude" then
-    override = config.claude_cmd
-  end
-  return override
+  return (config.adapters[adapter_name] or {}).cmd
 end
 
 ---Create a run's worktree and start its agent process.
