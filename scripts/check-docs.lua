@@ -49,7 +49,7 @@ if latest then
   for _, name in ipairs({ "README.md", "doc/hangar.txt" }) do
     local line_number = 0
     local pin
-    for line in read(name):gmatch("[^\n]*\n?") do
+    for line in (read(name) .. "\n"):gmatch("(.-)\n") do
       line_number = line_number + 1
       local found = line:match('version%s*=%s*"%^([%d]+%.%d+)"')
       if found then
