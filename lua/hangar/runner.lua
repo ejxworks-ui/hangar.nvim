@@ -155,7 +155,14 @@ local function apply_event(run, ev)
   end
   if ev.kind == "init" then
     run.model = ev.model or run.model
-    run.session_id = ev.session_id
+    -- Persist the id as soon as it is known: the registry is otherwise written
+    -- only at spawn and finish, so a session quit mid-run would leave an
+    -- orphaned record that resume() refuses for lack of a session id. One
+    -- write per id, not per event.
+    if ev.session_id ~= nil and ev.session_id ~= run.session_id then
+      run.session_id = ev.session_id
+      store.save(M.runs)
+    end
     return -- not a transcript entry
   end
   if ev.kind == "result" then

@@ -8,6 +8,16 @@ names and the adapter contract are stable within a minor version; breaking chang
 
 ## [Unreleased]
 
+### Fixed
+
+- `R` refused to resume a run you quit mid-flight with "no captured session id": the
+  session id was learned from the agent's init event and kept in memory, while the
+  registry was written only at spawn and finish. The id is now saved as soon as it
+  arrives, and the registry is written once more on `VimLeavePre`, so in-memory status,
+  cost and turns reach disk when Neovim exits. A resumed run's transcript still begins
+  at the resume point: events emitted after the last save before quitting are not
+  persisted.
+
 ## [0.3.0] - 2026-12-13
 
 ### Added

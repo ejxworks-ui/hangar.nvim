@@ -162,6 +162,26 @@ function M.setup(opts)
   M.config = vim.tbl_deep_extend("force", M.config, accepted)
 end
 
+---Write the registry on quit so a live run's in-memory status, cost and turns
+---survive it. Without this the last save is whichever event touched the disk,
+---and a run left "running" loses the transcript it built since. Subscribe on
+---first use of the plugin, so a pure `require` in someone's config does not
+---install autocmds.
+local subscribed = false
+local function subscribe()
+  if subscribed then
+    return
+  end
+  subscribed = true
+  local group = vim.api.nvim_create_augroup("Hangar", { clear = true })
+  vim.api.nvim_create_autocmd("VimLeavePre", {
+    group = group,
+    callback = function()
+      require("hangar.runner").save()
+    end,
+  })
+end
+
 ---Statusline component: "hangar 2● 1✓" (running / awaiting review), "" when idle.
 ---Cached; safe to call on every redraw. `status_counts()` returns the raw table.
 function M.status()
@@ -233,6 +253,7 @@ M._parse_spawn_args = parse_spawn_args -- exposed for tests
 ---@param opts table|nil { permission_mode?, model?, adapter?, n? }  Lua API entry point
 ---@return hangar.Run|hangar.Run[]|nil run single run, or the list of attempts when n > 1
 function M.spawn(prompt, opts)
+  subscribe()
   opts = opts or {}
   if not opts.permission_mode then
     local default = M.config.default_permission
@@ -285,6 +306,7 @@ end
 
 ---:Hangar command dispatcher.
 function M._command(cmd)
+  subscribe()
   local fargs = cmd.fargs
   local sub = fargs[1]
 
