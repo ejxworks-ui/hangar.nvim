@@ -26,3 +26,5 @@ Requires [vhs](https://github.com/charmbracelet/vhs) (`brew install vhs`).
 The `4G` motions in the tape jump to the dashboard's first run row — line 1 is
 blank, line 2 the column header, line 3 the fleet's shared prompt line. Adjust
 them if the dashboard's header layout changes.
+
+Run `make demo` after any dashboard layout change — the tape's `4G` motions assume the current row order.

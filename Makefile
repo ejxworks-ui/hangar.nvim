@@ -11,7 +11,7 @@ LUA_PATHS := lua plugin tests scripts assets/demo/init.lua
 SH_PATHS := assets/demo/fake-claude assets/demo/seed-repo.sh $(wildcard scripts/*.sh)
 CHECK_GATES := lint typecheck test docs
 
-.PHONY: check preflight test test-one fmt lint typecheck docs coverage hooks integration help
+.PHONY: check preflight test test-one fmt lint typecheck docs coverage demo hooks integration help
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | expand -t22
@@ -94,6 +94,9 @@ docs: ## Assert docs match the code
 coverage: ## Test suite with luacov report
 	eval "$$(luarocks path)" && HANGAR_COVERAGE=1 $(NVIM) --headless -l tests/run_tests.lua && luacov \
 		&& sed -n '/^Summary$$/,$$p' luacov.report.out
+
+demo: ## Re-record assets/demo.gif from assets/demo.tape
+	vhs assets/demo.tape
 
 hooks: ## Install the git hooks into .git/hooks
 	install -m 755 scripts/hooks/pre-commit .git/hooks/pre-commit
