@@ -48,6 +48,8 @@ To pin instead of tracking `main`:
 
 This resolves to the [latest release](https://github.com/yal212/hangar.nvim/releases/latest). While 0.x, `setup()` option names and the adapter contract are stable within a minor version; breaking changes bump the minor. `:checkhealth hangar` reports the installed version, and [CHANGELOG.md](CHANGELOG.md) records what changed.
 
+See [LIMITATIONS.md](LIMITATIONS.md) for known limits.
+
 ## Usage
 
 | Command | |
