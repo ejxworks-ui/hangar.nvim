@@ -31,6 +31,7 @@ local M = {}
 ---@field parse_line fun(line: string): hangar.Event|nil
 ---@field build_resume_cmd? fun(opts: hangar.ResumeCmdOpts): string[]
 ---@field unsupported_modes? table<string, string> permission_mode -> reason the adapter refuses it
+---@field install? string command that installs the CLI, printed by :Hangar doctor
 
 ---@class hangar.SpawnCmdOpts
 ---@field prompt string

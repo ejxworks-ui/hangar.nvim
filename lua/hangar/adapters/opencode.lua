@@ -8,6 +8,9 @@ local util = require("hangar.adapters.util")
 ---@class hangar.adapter.opencode: hangar.Adapter
 local M = { name = "opencode" }
 
+---Install command `:Hangar doctor` prints when the CLI is missing.
+M.install = "npm install -g opencode-ai"
+
 -- opencode has no headless equivalent of "edits only": without --auto it
 -- waits on interactive permission prompts that a spawned run can never answer
 M.unsupported_modes = {

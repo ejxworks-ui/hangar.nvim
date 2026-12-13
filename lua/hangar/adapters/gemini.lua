@@ -8,6 +8,9 @@ local util = require("hangar.adapters.util")
 ---@class hangar.adapter.gemini: hangar.Adapter
 local M = { name = "gemini" }
 
+---Install command `:Hangar doctor` prints when the CLI is missing.
+M.install = "npm install -g @google/gemini-cli"
+
 local APPROVAL = {
   acceptEdits = "auto_edit",
   bypassPermissions = "yolo",

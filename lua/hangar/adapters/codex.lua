@@ -7,6 +7,9 @@ local util = require("hangar.adapters.util")
 ---@class hangar.adapter.codex: hangar.Adapter
 local M = { name = "codex" }
 
+---Install command `:Hangar doctor` prints when the CLI is missing.
+M.install = "npm install -g @openai/codex"
+
 ---Codex has no per-tool approval prompt in exec mode; permissions map to
 ---its sandbox policy instead.
 local SANDBOX = {

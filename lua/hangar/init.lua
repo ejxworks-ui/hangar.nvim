@@ -314,6 +314,8 @@ function M._command(cmd)
     end
     local count = require("hangar.runner").clean(root)
     util.notify(("cleaned %d run(s)"):format(count))
+  elseif sub == "doctor" then
+    require("hangar.doctor").print()
   else
     util.notify_err("unknown subcommand: " .. sub)
   end
@@ -325,7 +327,7 @@ function M._complete(arg_lead, cmd_line)
   if #args == 1 or (#args == 2 and arg_lead ~= "") then
     return vim.tbl_filter(function(s)
       return vim.startswith(s, arg_lead)
-    end, { "spawn", "kill", "clean" })
+    end, { "spawn", "kill", "clean", "doctor" })
   end
   if args[2] == "spawn" then
     if args[#args] == "--adapter" or (arg_lead ~= "" and args[#args - 1] == "--adapter") then

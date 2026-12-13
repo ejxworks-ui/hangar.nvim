@@ -8,6 +8,16 @@ names and the adapter contract are stable within a minor version; breaking chang
 
 ## [Unreleased]
 
+### Added
+
+- `:Hangar doctor` prints one report of everything a spawn needs — git and
+  `git worktree` support, the current repository, configuration validity, every
+  agent CLI's presence and version, and the run registry — with the command
+  that fixes each problem. A missing CLI comes with its install command.
+  `:checkhealth hangar` renders the same checks, so the two cannot disagree.
+- Adapters carry an optional `install` field: the command `:Hangar doctor`
+  prints when the CLI is missing.
+
 ### Changed
 
 - `setup()` now ignores the options it reports as invalid, so they keep their previous

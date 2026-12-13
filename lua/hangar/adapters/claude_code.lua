@@ -5,6 +5,9 @@ local util = require("hangar.adapters.util")
 ---@class hangar.adapter.claude_code: hangar.Adapter
 local M = { name = "claude_code" }
 
+---Install command `:Hangar doctor` prints when the CLI is missing.
+M.install = "npm install -g @anthropic-ai/claude-code"
+
 local WORKTREE_STEER =
   "You are working in an isolated git worktree. Create and modify files only inside the current working directory."
 

@@ -72,6 +72,13 @@ bump the minor. See CHANGELOG.md in the repository.
 :Hangar clean                                                  *:Hangar-clean*
     Delete worktrees and branches of all non-running runs and forget them.
 
+:Hangar doctor                                                *:Hangar-doctor*
+    Print one report of everything a spawn needs — git and `git worktree`
+    support, the current repository, configuration validity, every agent
+    CLI's presence and version, and the run registry — with the command
+    that fixes each problem. A missing CLI comes with its install
+    command. `:checkhealth hangar` shows the same checks.
+
 ==============================================================================
 4. DASHBOARD                                                *hangar-dashboard*
 
@@ -199,6 +206,10 @@ has no headless safe mode — without `--auto` it blocks forever on
 permission prompts, so hangar rejects the spawn with an error instead.
 An adapter can declare such gaps in an optional `unsupported_modes`
 table (permission mode -> reason); spawn fails fast with the reason.
+
+An optional `install` field holds the command that installs the CLI
+(for example `npm install -g @openai/codex`); |:Hangar-doctor| prints it
+when the executable is missing.
 
 Resume support (the dashboard `R` action) is another optional adapter
 capability, `build_resume_cmd(opts)`:

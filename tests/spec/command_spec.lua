@@ -94,7 +94,10 @@ return function(harness)
   end
 
   local subs = hangar._complete("", ":Hangar ")
-  check(has(subs, "spawn") and has(subs, "kill") and has(subs, "clean"), "complete: offers every subcommand")
+  check(
+    has(subs, "spawn") and has(subs, "kill") and has(subs, "clean") and has(subs, "doctor"),
+    "complete: offers every subcommand"
+  )
   check(has(hangar._complete("sp", ":Hangar sp"), "spawn"), "complete: subcommand filters on what is typed")
   check(#hangar._complete("z", ":Hangar z") == 0, "complete: no subcommand matches a bad prefix")
 

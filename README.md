@@ -60,6 +60,7 @@ This resolves to the [latest release](https://github.com/yal212/hangar.nvim/rele
 | `:Hangar spawn --n 3 --yolo <prompt>` | best-of-3: three attempts of the same prompt in parallel worktrees |
 | `:Hangar kill <id>` | stop a running agent |
 | `:Hangar clean` | delete worktrees/branches of all finished runs |
+| `:Hangar doctor` | check git, config, agent CLIs and the run registry, and print the fix for each problem |
 | `:checkhealth hangar` | diagnose setup problems (git, agent CLIs, repo state) |
 
 Dashboard keys: `<CR>` transcript · `d` review/diff · `m` merge · `x` discard · `i` iterate with feedback · `K` kill · `R` resume an orphaned run · `s` spawn · `o` cycle sort · `f` hide merged · `r` refresh · `q` quit. `:h hangar-dashboard` has the details.
